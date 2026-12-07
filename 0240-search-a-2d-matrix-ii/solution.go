@@ -8,11 +8,10 @@ func searchMatrix(matrix [][]int, target int) bool {
 
     for r < m && c >= 0 {
         val := matrix[r][c]
-
+        
         if target == val {
             return true
         }
-
         if target < val {
             c--
         } else {
