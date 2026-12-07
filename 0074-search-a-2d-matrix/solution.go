@@ -4,11 +4,10 @@ func searchMatrix(matrix [][]int, target int) bool {
     }
 
     m, n := len(matrix), len(matrix[0])
-    
     low, high := 0, m*n-1
 
     for low <= high {
-        mid := (low + high) / 2
+        mid := low + (high - low)/2
         val := matrix[mid/n][mid%n]
 
         if target < val {
@@ -19,6 +18,5 @@ func searchMatrix(matrix [][]int, target int) bool {
             return true
         }
     }
-
     return false
 }
