@@ -10,7 +10,6 @@ func rightSideView(root *TreeNode) []int {
     if root == nil {
         return nil
     }
-
     res := []int{}
     queue := []*TreeNode{root}
 
@@ -30,6 +29,5 @@ func rightSideView(root *TreeNode) []int {
         }
         res = append(res, last)
     }
-
     return res
 }
