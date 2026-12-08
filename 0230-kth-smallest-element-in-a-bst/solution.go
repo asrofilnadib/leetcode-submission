@@ -7,15 +7,17 @@
  * }
  */
 func kthSmallest(root *TreeNode, k int) int {
-    var ans int
-    var dfs func(*TreeNode)
+    ans := 0
     
+    var dfs func(*TreeNode)
     dfs = func(node *TreeNode) {
-        if node == nil {
+        if node == nil || k == 0 {
             return
         }
-
         dfs(node.Left)
+        if k == 0 {
+            return
+        }
         k--
         if k == 0 {
             ans = node.Val
@@ -23,6 +25,7 @@ func kthSmallest(root *TreeNode, k int) int {
         }
         dfs(node.Right)
     }
+
     dfs(root)
     return ans
 }
