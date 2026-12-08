@@ -23,12 +23,12 @@ func levelOrder(root *TreeNode) [][]int {
             level = append(level, curr.Val)
             if curr.Left != nil {
                 queue = append(queue, curr.Left)
-            }
+            } 
             if curr.Right != nil {
                 queue = append(queue, curr.Right)
             }
         }
-        
+
         res = append(res, level)
     }
 
